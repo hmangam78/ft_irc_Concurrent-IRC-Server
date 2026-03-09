@@ -1,0 +1,100 @@
+=============================================================================
+IMPLEMENTED COMMANDS LIST - FT_IRC
+=============================================================================
+
+1. REGISTRATION & CONNECTION
+------------------
+These commands are required to log in to the server.
+
+- PASS <password>
+  Authenticates the client. Must be the first command.
+  Example: PASS 1234
+
+- NICK <nickname>
+  Sets your nickname.
+  Example: NICK Chanin
+
+- USER <username> <hostname> <servername> :<realname>
+  Finishes registration.
+  Example: USER guest 0 * :Ronnie James Dio
+
+2. CHANNEL MANAGEMENT
+------------------
+- JOIN <#channel> [key]
+  Join a channel. If it doesn't exist, it is created.
+  Example: JOIN #general
+  Example: JOIN #secret 1234  (with password)
+
+- PART <#channel> [:reason]
+  Leave a channel.
+  Example: PART #general :Going to dinner
+
+- TOPIC <#channel> [new topic]
+  View or change the channel topic.
+  Example (view):   TOPIC #general
+  Example (change): TOPIC #general :Welcome to the 42 server
+
+- INVITE <nick> <#channel>
+  Invite a user to a channel.
+  Example: INVITE Pepe #general
+
+- KICK <#channel> <nick> [:reason]
+  (Operator) Kick a user from the channel.
+  Example: KICK #general Troll :Spamming not allowed
+
+3. CHANNEL MODES (MODE)
+------------------
+Syntax: MODE <#channel> <modes> [parameters]
+
+- View current modes:
+  Example: MODE #general
+
+- Invite Only (+i / -i): Channel becomes invitation only.
+  Example: MODE #general +i
+
+- Topic Restricted (+t / -t): Only operators can change the topic.
+  Example: MODE #general +t
+
+- Key (+k <key> / -k): Sets a password to join.
+  Example: MODE #general +k 1234
+  Example: MODE #general -k
+
+- Operator (+o <nick> / -o <nick>): Gives/removes operator privileges.
+  Example: MODE #general +o Pepe
+  Example: MODE #general -o Pepe
+
+- User Limit (+l <number> / -l): Limits maximum users.
+  Example: MODE #general +l 10
+  Example: MODE #general -l
+
+4. COMMUNICATION
+------------------
+- PRIVMSG <target> :<message>
+  Send messages to a channel or private user.
+  Example (channel):   PRIVMSG #general :Hello world
+  Example (private):   PRIVMSG John :How are you?
+
+5. BOT COMMANDS
+------------------
+Send these messages to user "bot" to interact.
+Syntax: PRIVMSG bot :<command>
+
+- !help       : Shows list of available commands.
+- !time       : Shows server time.
+- !hi         : Says hello.
+- !joke       : Tells a joke.
+- !channels   : Lists existing channels.
+- !mychannels : Lists channels where the bot is present.
+- !buddies    : Lists buddies in common channels.
+
+Usage example: PRIVMSG bot :!time
+
+6. OTHERS
+------------------
+- PING <token>
+  Checks connection with the server.
+  Example: PING 12345
+
+- QUIT [:message]
+  Disconnects from the server.
+  Example: QUIT :Goodbye
